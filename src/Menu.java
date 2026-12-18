@@ -103,6 +103,7 @@ public class Menu extends javax.swing.JFrame {
                 + "\nFilas: " + filas
                 + "\nColumnas: " + columnas);
         int [] [] lista = new int [filas] [columnas];
+        llenar(lista);
         int op = menu();
         while (op != 0){
             switch (op){
@@ -130,11 +131,125 @@ public class Menu extends javax.swing.JFrame {
                     liberar();
                     break;
                 }
+                
+                case 6:{
+                    depositar(lista,filas, columnas);
+                    break;
+                }
+                
+                case 7:{
+                    mostrarPro(lista);
+                    break;
+                }
             }
             op = menu();
         }
         
     }//GEN-LAST:event_jButton1ActionPerformed
+    public static void mostrarPro(int [] [] lista){
+        String leyendas = "";
+        for (int i = 0; i < lista.length; i ++){
+            for (int j = 0; j < lista[i].length; j++){
+                for (int u = 0; u < pokemones.size(); u++){
+                    if (lista [i][j] == pokemones.get(u).getId()){
+                        leyendas += "["+ pokemones.get(u).getId() + "] " + pokemones.get(u).getEspecie() + "\n";
+                    }
+                }
+            }
+        }
+        JOptionPane.showMessageDialog(null, mostrarr(lista)
+        + "\n Leyenda: "
+        + "\n" + leyendas);
+    }
+    
+    
+    public static int ocupadas(int [] [] lista){
+        int ocupadas = 0;
+        for (int i = 0; i < lista.length; i++){
+            for (int j = 0; j < lista[i].length; j++){
+                if (lista [i][j] != 0){
+                    ocupadas ++;
+                }
+            }
+        }
+        return ocupadas;
+    }
+    
+    public static void llenar(int [] [] lista){
+        for (int i = 0; i < lista.length; i++){
+            for (int j = 0; j < lista[i].length; j++){
+                lista [i][j] = 0;
+            }
+        }
+    }
+    
+    public static String mostrarr(int [] [] lista){
+        String lis = "";
+        for (int i = 0; i < lista.length; i++){
+            for (int j = 0; j < lista[i].length; j++){
+                lis += "["+ lista[i][j] + "]\t";
+            }
+            lis += "\n";
+        }
+        return lis;
+    }
+    
+    public static String caja(int [] [] lista, int filas, int columnas){
+        String impri = "";
+       if (pokemones.isEmpty()){
+            JOptionPane.showMessageDialog(null, "NO HAY POKEMONES");
+        }
+       else{
+           impri = "\nCAJA POKEMON (" + ocupadas(lista) + " de " + (filas*columnas) + ")"
+           + "\n" + mostrarr(lista);
+       }
+       return impri;
+    }
+    
+    public static void depositar(int [] [] lista,int filas,int columnas){
+        if (pokemones.isEmpty()){
+            JOptionPane.showMessageDialog(null, "NO HAY POKEMONES");
+        }
+        else{
+            String poks = agregarpoks();
+            int num = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione el pokemon a depositar:"
+                + "\n\n" + poks
+                + "\n\nIngrese el numero:"));
+            while (num < 1 || num > pokemones.size()){
+                poks = agregarpoks();
+                num = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione el pokemon a depositar:"
+                + "\n\n" + poks
+                + "\n\nIngrese el numero:"));
+            }
+            num --;
+            
+            int fila2 = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione la FILA"
+                + caja(lista, filas, columnas)
+                + "\nIngrese el numero"));
+            while (fila2 < 0 || fila2 > filas){
+                fila2 = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione la FILA"
+                + "\n\n" + caja(lista, filas, columnas)
+                + "\nIngrese el numero"));
+            }
+            int columna2 = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione la COLUMNA en la fila "+ fila2
+                + "\nIngrese el numero"));
+            while (columna2 < 0 || columna2 > columnas){
+                columna2 = Integer.parseInt(JOptionPane.showInputDialog(null, "Seleccione la COLUMNA en la fila "+ fila2
+                + "\nIngrese el numero"));
+            }
+            lista [fila2] [columna2] = pokemones.get(num).getId();
+            JOptionPane.showMessageDialog(null, pokemones.get(num).getEspecie() + "\"" + pokemones.get(num).getApodo() + "\" Depositado en la fila " + fila2 + ", columna "+ columna2);
+        }
+    }
+    
+    public static String agregarpoks(){
+        String lista = "";
+        for (int i = 0; i < pokemones.size(); i++){
+            lista += (i+1)+ ". [" + pokemones.get(i).getId() + "] "+ pokemones.get(i).getEspecie() +"\""+ pokemones.get(i).getApodo()+ "\" | Tipo: "+ pokemones.get(i).getTipo() + " | Nivel: "+pokemones.get(i).getNivel() + " | Peso: "+pokemones.get(i).getPeso() + " kg\n"; 
+        }
+        return lista;
+    }
+    
     
     public static void liberar(){
         if (pokemones.isEmpty()){
@@ -181,7 +296,7 @@ public class Menu extends javax.swing.JFrame {
             for (int i = 0; i < pokemones.size(); i++){
                 if (pokemones.get(i).getId() == code){
                     int id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
-                    while ((id < 100 || id > 999) || (!verificarID(id)) && (!verificarEsta(id))){
+                    while ((id < 100 || id > 999) || (!verificarEsta(id))){
                         id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
                     }
                     String especie = JOptionPane.showInputDialog(null, "Ingrese la especie");

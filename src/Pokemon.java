@@ -62,7 +62,7 @@ public class Pokemon {
         return this.peso;
     }
     
-    public void SetPeso(double peso){
+    public void setPeso(double peso){
         this.peso = peso;
     }
     

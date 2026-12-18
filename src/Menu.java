@@ -120,15 +120,108 @@ public class Menu extends javax.swing.JFrame {
                     buscar();
                     break;
                 }
+                
+                case 4:{
+                    actualizar();
+                    break;
+                }
+                
+                case 5:{
+                    liberar();
+                    break;
+                }
             }
             op = menu();
         }
         
     }//GEN-LAST:event_jButton1ActionPerformed
     
+    public static void liberar(){
+        if (pokemones.isEmpty()){
+            JOptionPane.showInputDialog(null, "NO HAY POKEMONES");
+        }
+        else{
+            int liberar = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del pokemon a liberar"));
+            while (liberar < 100 || liberar > 999){
+            liberar = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del pokemon a liberar porque no estaba")); 
+            }
+            for (int i = 0; i < pokemones.size(); i++){
+                if (pokemones.get(i).getId() == liberar){
+                    int confirma = Integer.parseInt(JOptionPane.showInputDialog(null, pokemones.get(i)
+                    + "\n\n1. Si, liberar"
+                    + "\n2. No, cancelar"
+                    + "\nIngrese el numero:"));
+                    while (confirma != 1 && confirma != 2){
+                        confirma = Integer.parseInt(JOptionPane.showInputDialog(null, pokemones.get(i)
+                    + "\n\n1. Si, liberar"
+                    + "\n2. No, cancelar"
+                    + "\nIngresee el numero:"));
+                    }
+                    if (confirma == 1){
+                        pokemones.remove(i);
+                        JOptionPane.showMessageDialog(null, "POKEMON LIBERADO");
+                        break;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    
+    
+    public static void actualizar(){
+        if (pokemones.isEmpty()){
+            JOptionPane.showMessageDialog(null, "NO HAY POKEMONES");
+        }
+        else{
+            int code = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del pokemon para actualizar"));
+            while (code < 100 || code > 999){
+                code = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del pokemon para actualizar")); 
+            }
+            for (int i = 0; i < pokemones.size(); i++){
+                if (pokemones.get(i).getId() == code){
+                    int id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
+                    while ((id < 100 || id > 999) || (!verificarID(id)) && (!verificarEsta(id))){
+                        id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
+                    }
+                    String especie = JOptionPane.showInputDialog(null, "Ingrese la especie");
+                    String apodo = JOptionPane.showInputDialog(null, "Ingrese el apodo");
+                    String tipo = JOptionPane.showInputDialog(null, "Ingrese el tipo");
+                    int nivel = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el nivel"));
+                    while (nivel < 1 || nivel > 100){
+                        id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el nivel"));
+                    }
+                    double peso = Double.parseDouble(JOptionPane.showInputDialog(null, "Ingrese el peso"));
+                    while (peso < 0){
+                        peso = Double.parseDouble(JOptionPane.showInputDialog(null, "Ingrese el peso"));
+                    }
+                    pokemones.get(i).setId(id);
+                    pokemones.get(i).setEspecie(especie);
+                    pokemones.get(i).setApodo(apodo);
+                    pokemones.get(i).setTipo(tipo);
+                    pokemones.get(i).setNivel(nivel);
+                    pokemones.get(i).setPeso(peso);
+                    JOptionPane.showMessageDialog(null, "Pokemon Actualizado:"
+                        + "\n["+ id + "]" + especie + "\""+ apodo + "\" | Tipo: " + tipo + " | Nivel: " + nivel + " | Peso: "+ peso);
+                    break;
+                }
+            }
+        }
+    }
+    
+    public static boolean verificarEsta(int id){
+        boolean esta = false;
+        for (int i = 0; i < pokemones.size(); i++){
+            if (pokemones.get(i).getId() == id){
+                esta = true;
+            }
+        }
+        return esta;
+    }
+    
     public static void buscar(){
         if (pokemones.isEmpty()){
-            JOptionPane.showMessageDialog(null, "NO HAY MASCOTAS");
+            JOptionPane.showMessageDialog(null, "NO HAY POKEMONES");
         }
         else{
             boolean esta = false;
@@ -196,7 +289,7 @@ public class Menu extends javax.swing.JFrame {
         else{
             String poks = "";
             for (int i = 0; i < pokemones.size(); i++){
-                poks += pokemones.get(i) + "\n -------";
+                poks += pokemones.get(i) + "\n ------- \n";
             }
             JOptionPane.showMessageDialog(null, poks);
         }

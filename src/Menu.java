@@ -7,7 +7,12 @@
  *
  * @author iamdc
  */
+import javax.swing.JOptionPane;
+import java.util.Random;
+import java.util.ArrayList;
 public class Menu extends javax.swing.JFrame {
+    static ArrayList<Pokemon> pokemones = new ArrayList<Pokemon>();
+    
 
     /**
      * Creates new form Menu
@@ -33,9 +38,14 @@ public class Menu extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(51, 153, 255));
 
-        jLabel1.setText("Examen ");
+        jLabel1.setText("Examen  Final P1");
 
-        jButton1.setText("Examen Final P1");
+        jButton1.setText("Iniciar examen");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -44,19 +54,19 @@ public class Menu extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(164, 164, 164)
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(109, 109, 109)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(145, 145, 145)
+                        .addComponent(jLabel1)))
                 .addContainerGap(131, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(60, 60, 60)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(49, 49, 49)
+                .addGap(76, 76, 76)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(90, Short.MAX_VALUE))
         );
@@ -75,6 +85,136 @@ public class Menu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        int filas = Integer.parseInt(JOptionPane.showInputDialog(null, "Cuantas filas tendra la caja"
+                + "\n(minimo 1, maximo 10):"));
+        while (filas < 1 || filas > 10){
+            filas = Integer.parseInt(JOptionPane.showInputDialog(null, "Cuantas filas tendra la caja"
+                + "\n(minimo 1, maximo 10):"));
+        }
+        int columnas = Integer.parseInt(JOptionPane.showInputDialog(null, "Cuantas columnas tendra la caja"
+                + "\n(minimo 1, maximo 10)"));
+        while (columnas < 1 || columnas > 10){
+            columnas = Integer.parseInt(JOptionPane.showInputDialog(null, "Cuantas columnas tendra la caja"
+                + "\n(minimo 1, maximo 10)"));
+        }
+        JOptionPane.showMessageDialog(null,
+                "Caja configurada"
+                + "\nFilas: " + filas
+                + "\nColumnas: " + columnas);
+        int [] [] lista = new int [filas] [columnas];
+        int op = menu();
+        while (op != 0){
+            switch (op){
+                case 1:{
+                    capturar();
+                    break;
+                }
+                
+                case 2:{
+                    listar();
+                    break;
+                }
+                
+                case 3:{
+                    buscar();
+                    break;
+                }
+            }
+            op = menu();
+        }
+        
+    }//GEN-LAST:event_jButton1ActionPerformed
+    
+    public static void buscar(){
+        if (pokemones.isEmpty()){
+            JOptionPane.showMessageDialog(null, "NO HAY MASCOTAS");
+        }
+        else{
+            boolean esta = false;
+            int idd = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del Pokemon que busca:"));
+            while (idd < 100 || idd > 999){
+                idd = Integer.parseInt(JOptionPane.showInputDialog(null, "Codigo del Pokemon que busca:"));
+            }
+            for (int i = 0; i < pokemones.size(); i++){
+                if (pokemones.get(i).getId() == idd){
+                    JOptionPane.showMessageDialog(null, "Pokemon encontrado"
+                    +  "\n" + pokemones.get(i));
+                    esta = true;
+                    break;
+                }
+            }
+            if (!esta){
+                JOptionPane.showMessageDialog(null, "Pokemon no encontrado");
+            }
+        }
+    }
+    
+    public static boolean verificarID(int id1){
+        boolean sigo = true;
+        if (pokemones.isEmpty()){
+            sigo = true;
+        }
+        else{
+            for (int i = 0; i < pokemones.size(); i++){
+                if (pokemones.get(i).getId()== id1){
+                    sigo = false;
+                    break;
+                }
+            }
+        }
+        return sigo;
+    }
+    
+    
+    public static void capturar(){
+        int id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
+        while ((id < 100 || id > 999) || (!verificarID(id))){
+            id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el id"));
+        }
+        String especie = JOptionPane.showInputDialog(null, "Ingrese la especie");
+        String apodo = JOptionPane.showInputDialog(null, "Ingrese el apodo");
+        String tipo = JOptionPane.showInputDialog(null, "Ingrese el tipo");
+        int nivel = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el nivel"));
+        while (nivel < 1 || nivel > 100){
+            id = Integer.parseInt(JOptionPane.showInputDialog(null, "Ingrese el nivel"));
+        }
+        double peso = Double.parseDouble(JOptionPane.showInputDialog(null, "Ingrese el peso"));
+        while (peso < 0){
+            peso = Double.parseDouble(JOptionPane.showInputDialog(null, "Ingrese el peso"));
+        }
+        Pokemon temp = new Pokemon(id, especie, apodo, tipo, nivel, peso);
+        pokemones.add(temp);
+        JOptionPane.showMessageDialog(null, "Pokemon capturado:"
+            + "\n["+ id + "]" + especie + "\""+ apodo + "\" | Tipo: " + tipo + " | Nivel: " + nivel + " | Peso: "+ peso);
+    }
+    
+    public static void listar(){
+        if (pokemones.isEmpty()){
+            JOptionPane.showMessageDialog(null, "NO HAY POKEMONES");
+        }
+        else{
+            String poks = "";
+            for (int i = 0; i < pokemones.size(); i++){
+                poks += pokemones.get(i) + "\n -------";
+            }
+            JOptionPane.showMessageDialog(null, poks);
+        }
+    }
+    
+    public static int menu(){
+        int op = Integer.parseInt(JOptionPane.showInputDialog(null, "POKEMON"
+            + "\n 1. Capturar Pokemon"
+            + "\n 2. Listar Pokemon"
+            + "\n 3. Buscar Pokemon"
+            + "\n 4. Actualizar Pokemon"
+            + "\n 5. Liberar Pokemon"
+            + "\nCAJA"
+            + "\n 6. Depositar"
+            + "\n 7. Ver la caja"
+            + "\n 0. Salir"));
+        return op;
+    }
     /**
      * @param args the command line arguments
      */
